@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安全性架构：为什么说用户密码泄漏是程序员的锅？ · 101-后端技术面试38讲</title>
+<style>
+:root{
+  --blue:#3A9BC2; --blue-bg:#E8F6FB; --green:#4CAF7D; --green-bg:#EBF8F0;
+  --orange:#F08A4B; --orange-bg:#FFF3EA; --ink:#2D3748; --ink-soft:#5A6B7F; --line:#E6ECF2;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#F4F8FB; color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.7; padding:24px 16px 64px;
+}
+a{ color:var(--blue); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+.page{ max-width:880px; margin:0 auto; }
+/* header */
+.header{
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  padding:20px 28px; border-radius:16px;
+  background:linear-gradient(100deg,var(--blue-bg),var(--green-bg) 60%,var(--orange-bg));
+  border:2px solid var(--line); margin-bottom:24px;
+}
+.brand{ display:flex; align-items:center; gap:14px; }
+.brand .logo{ font-size:36px; }
+.brand h1{ font-size:24px; font-weight:700; letter-spacing:1px; }
+.brand .sub{ font-size:13px; color:var(--ink-soft); margin-top:2px; }
+.stats{ display:flex; gap:10px; flex-wrap:wrap; }
+.stats span{ background:#fff; border:1.5px solid var(--line); border-radius:999px; padding:4px 14px; font-size:13px; font-weight:600; }
+/* article */
+.article{
+  background:#fff; border:2px solid var(--line); border-radius:16px;
+  padding:32px 40px; margin-bottom:20px;
+}
+.article h1{ font-size:26px; margin-bottom:20px; padding-bottom:14px; border-bottom:2px solid var(--line); }
+.article h2{ font-size:20px; margin:28px 0 12px; padding-left:12px; border-left:4px solid var(--green); }
+.article h3{ font-size:17px; margin:22px 0 10px; color:var(--blue); }
+.article p{ font-size:16px; margin-bottom:14px; }
+.article ul, .article ol{ margin:14px 0 14px 24px; }
+.article li{ font-size:16px; margin-bottom:6px; }
+.article code{ background:var(--blue-bg); border-radius:4px; padding:2px 6px; font-size:15px; }
+.article pre{ background:#1e293b; color:#e2e8f0; border-radius:8px; padding:16px 20px; overflow-x:auto; margin:14px 0; font-size:14px; line-height:1.6; }
+.article pre code{ background:none; color:inherit; padding:0; }
+.article blockquote{ border-left:4px solid var(--orange); background:var(--orange-bg); padding:12px 18px; margin:14px 0; border-radius:0 8px 8px 0; }
+.article blockquote p{ margin-bottom:0; }
+.article strong{ color:var(--ink); }
+.article hr{ border:none; border-top:2px dashed var(--line); margin:28px 0; }
+/* nav */
+.nav{ display:flex; justify-content:space-between; gap:12px; margin-top:24px; flex-wrap:wrap; }
+.nav a{ background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:8px 16px; font-size:14px; font-weight:600; }
+/* index cards */
+.section h2{ font-size:20px; font-weight:700; margin:28px 0 14px; display:flex; align-items:center; gap:8px; }
+.cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+.card{ background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:14px 16px; transition:box-shadow .15s,transform .15s; }
+.card:hover{ box-shadow:0 4px 16x rgba(58,155,194,.15); transform:translateY(-2px); }
+.card .no{ display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:12px; font-weight:700; padding:1px 8px; margin-bottom:6px; }
+.card .t{ font-size:14px; font-weight:600; line-height:1.4; color:var(--ink); }
+footer{ text-align:center; color:var(--ink-soft); font-size:12px; margin-top:36px; }
+@media(max-width:640px){
+  .article{ padding:20px 18px; }
+  .article h1{ font-size:22px; }
+}
+</style></head><body><div class="page">
+<div class="header">
+  <div class="brand"><div class="logo">📝</div>
+    <div><h1>101-后端技术面试38讲</h1><div class="sub">后端技术面试核心知识</div></div>
+  </div>
+  <div class="stats"><span>共 44 篇</span></div>
+</div>
+<div class="article">
+<h1>30 | 安全性架构：为什么说用户密码泄漏是程序员的锅？</h1>
+
+<p>系统安全是一个老生常谈又容易被忽视的问题，往往只有在系统被攻击了，数据泄漏了，才会关注软件安全问题。互联网应用因为要向全球用户提供服务，在任何地方都可以访问互联网应用，任何恶意的用户可以在世界任何地方对互联网系统发起攻击，因此互联网系统又具有天然的脆弱性。</p>
+
+<p>在互联网各种安全问题中，最能引发话题，刺激大众神经的就是用户密码泄露。数据库被拖库，导致所有的数据泄露，这种系统安全问题涉及的因素可能有很多，大部分都和开发软件的程序员没有关系。但是因为数据库被拖库，黑客直接获得了用户密码等敏感信息，导致用户密码泄露就是程序员的责任了。</p>
+
+<h2>数据加解密</h2>
+
+<p>通过对用户密码、身份证号、银行卡号等敏感数据加密，保护数据安全，是软件安全性架构的一部分，是程序员和架构师的责任。</p>
+
+<p>软件开发过程中，主要使用的加密方法有三种：单向散列加密、对称加密和非对称加密。</p>
+
+<p>用户密码加密通常使用的是<strong>单向散列加密</strong>。所谓的单向散列加密是指对一串明文信息进行散列（hash）加密，得到的密文信息是不可以被解密的，也就是说给定一个密文，即使是加密者也无法知道它的明文是什么的，加密是单向的，不支持解密。</p>
+
+<p>单向散列加密事实上是一种 hash 算法。我们熟悉的 MD5 算法就是一种单向散列加密算法，单向散列算法虽然无法通过对密文进行解密计算，还原得到原始明文。但是，如果知道了算法，就可以通过彩虹表的方法进行破解。彩虹表是常用明文和密文的映射表，很多人喜欢用生日做密码，其实生日的组合是非常有限的，轻易就可以建一个生日和密文的映射表。如果黑客得到了密文，可以通过查表的办法得到密码明文。</p>
+
+<p>因此在实践中，使用单向散列算法加密，还需要在计算过程中加点“盐”salt，如果黑客不知道加的“盐”是什么，就无法建立彩虹表，还原得到明文。</p>
+
+<p>单向散列加密的主要应用场景就是应用到用户密码加密上。加密和密码校验过程如下：</p>
+
+<p>用户在注册的时候需要输入密码，应用服务器得到密码以后，调用单向散列加密算法，对密码进行加密，然后将加密后的密文存储到数据库中去。用户下一次登录的时候，在客户端依然需要输入密码，而用户输入的密码发送到 Web 服务器以后，Web 服务器对输入的密码再进行一次单向散列加密，得到密文，然后和从数据库中取出来的密文进行对比，如果两个密文是相同的，那么用户的登录验证就是成功的。通过这种手段，可以保证用户密码的安全性，即使数据库被黑客拖库，也不会泄漏用户密码。</p>
+
+<p>密码加密的时候也需要加点“盐”，这种场景下，每个用户加密的“盐”都可以不同，比如用用户的 ID 作为盐，这样可以增加破解的难度。</p>
+
+<p>另一种加密手段是<strong>对称加密</strong>。</p>
+
+<p>对称加密，顾名思义，就是使用一个加密算法和一个密钥，对一段明文进行加密以后得到密文，然后使用相同的密钥和对应的解密算法，对密文进行解密，就可以计算得到明文。对称加密主要用于加密一些敏感信息，对密文进行信息传输和存储，但是在使用的时候，必须要解密得到明文信息的一些场景。</p>
+
+<p>比如说用户的信用卡卡号，很多互联网电商网站支持用户使用信用卡进行支付。但如果直接把信用卡号、有效期、安全码存储在数据库中是比较危险的，所以必须对这些信息进行加密，在数据库中存储密文。但是在使用的时候又必须要对密文进行解密，还原得到明文，才能够正常使用。所以这个时候就要使用对称加密算法，在存储的时候使用加密算法进行加密，在使用的时候使用解密算法进行解密。</p>
+
+<p>还有一种加密被称作<strong>非对称加密</strong>。所谓的非对称加密是指在加密的时候使用一个加密算法和一个加密密钥进行加密，得到一个密文。在解密的时候，必须使用解密算法和解密密钥进行解密才能够还原得到明文，加密密钥和解密密钥完全不同。通常加密密钥被称作公钥，解密密钥被称作私钥。</p>
+
+<p>非对称加密的典型应用场景，就是我们常见的 HTTPS。用户在客户端进行网络通讯的时候，对数据使用加密密钥即公钥和加密算法进行加密，得到密文。到了数据中心的服务器以后，使用解密密钥即私钥和解密算法进行解密，得到明文。</p>
+
+<p>由于非对称加密需要消耗的计算资源比较多，效率也比较差，HTTPS 并不是每次请求响应都用非对称加密，而是先利用非对称加密，在客户端和服务器之间交换一个对称加密的密钥，然后每次请求响应都用对称加密。这样，用非对称加密保证对称加密密钥的安全，再用对称加密密钥保证请求响应数据的安全。</p>
+
+<p>使用非对称加密，还可以实现数字签名。用数字签名的时候是反过来的，自己用私钥进行加密，得到一个密文，但是其他人可以用公钥将密文解开，因为私钥只有自己才拥有，所以等同于签名。一段经过自己私钥加密后的文本，文本内容就等于是自己签名认证过的。我在后面要讲到的区块链架构中，交易就使用非对称加密进行签名。</p>
+
+<h2>HTTP 攻击与防护</h2>
+
+<p>互联网应用对外提供服务主要就是通过 HTTP 协议，任何人都可以在任何地方通过 HTTP 协议访问互联网应用，因此 HTTP 攻击是黑客攻击行为中门槛最低的攻击方式，也是最常见的一种互联网攻击。而 HTTP 攻击中，最常见的是 SQL 注入攻击和 XSS 攻击。</p>
+
+<p>SQL 注入攻击就是攻击者在提交的请求参数里面，包含有恶意的 SQL 脚本。如下：</p>
+
+<p>如果在 Web 页面中有个输入框，要求用户输入姓名，普通用户输入一个普通的姓名 Frank，那么最后提交的 HTTP 请求如下：</p>
+
+<p>http://www.a.com?username=Frank服务器在处理计算后，向数据库提交的 SQL 查询命令如下：</p>
+
+<p>Select id from users where username='Frank';但是恶意攻击者可能会提交这样的 HTTP 请求：</p>
+
+<p>http://www.a.com?username=Frank';drop table users;--即输入的 uername 是：</p>
+
+<p>Frank';drop table users;--这样，服务器在处理后，最后生成的 SQL 是这样的：</p>
+
+<p>Select id from users where username='Frank';drop table users;--';事实上，这是两条 SQL，一条 select 查询 SQL，一条 drop table 删除表 SQL。数据库在执行完查询后，就将 users 表删除了，系统崩溃了。</p>
+
+<p>SQL 注入攻击我在第 6 篇讲到过，最有效的防攻击手段是 SQL 预编译。Java 开发的话最好使用 PrepareStatement 提交 SQL，而 MyBatis 等 ORM 框架主要的 SQL 提交方式就是用 PrepareStatement。</p>
+
+<p>XSS 攻击即<strong>跨站点脚本攻击</strong>，攻击者构造恶意的浏览器脚本文件，使其在其他用户的浏览器上运行，进而进行攻击。</p>
+
+<p>攻击者发送一个含有恶意脚本的请求给被攻击的服务器，比如通过发布微博的方式向微博的服务器发送恶意请求，被攻击的服务器将恶意脚本存储到本地的数据库中，其他的正常用户通过被攻击的服务器浏览信息的时候，服务器会读取数据库中含有恶意脚本的数据，并向其展现给正常的用户，在正常用户的浏览器上执行，从而达到攻击的目的。</p>
+
+<p>XSS 攻击防御的主要手段是<strong>消毒</strong>，检查用户提交的请求中是否含有可执行的脚本，因为大部分的攻击请求都包含 JS 等脚本语法，所以可以通过 HTML 转义的方式，对比较有危险的脚本语法关键字进行转义。比如把“>”转义为“&gt”，HTML 显示的时候还是正常的“>”，但是这样的脚本无法在浏览器上执行，也就无法达到攻击的目的。</p>
+
+<p>由于 HTTP 攻击必须以 HTTP 请求的方式提交到服务器，因此可以在服务器的入口统一进行拦截，对含有危险信息的请求，比如 drop table，JS 脚本等，进行消毒转义，或者直接拒绝请求。即设置一个 Web 应用防火墙，将危险请求隔离。</p>
+
+<p>针对 Web 应用防火墙，我们可以自己开发一个统一的请求过滤器进行拦截，也可以使用 ModSecurity（http://www.modsecurity.org/）这样的开源 WAF（Web Application Firewall）。</p>
+
+<h2>小结</h2>
+
+<p>硬件指令和操作系统可能会有漏洞，我们使用的各种框架和 SDK 可能也有漏洞，这些漏洞从被发现，到被公开，再到官方修复漏洞，可能会经过一个或长或短的时间，这个时间内就可能被掌握这些漏洞的黑客利用，攻击系统。</p>
+
+<p>这种漏洞在官方修复之前，我们基本没有办法应对。但是黑客攻击也不是无意义的攻击，而是为了各种利益而来，很多时候是针对数据而来，做好数据加密存储与传输，即使是数据泄露了，黑客无法对数据解密，利用数据获利，也可以保护我们的数据资产。</p>
+
+<p>同时加强请求的合法性检查，避免主要的 HTTP 攻击，及时更新生产环境的各种软件版本，修复安全漏洞，提高黑客攻击的难度，使其投入产出不成比例，从而营造一个相对安全的生产环境。</p>
+
+<h2>思考题</h2>
+
+<p>除了文中提到的 HTTP 攻击方式，还有哪些比较常见的 HTTP 攻击？对应的防护手段有哪些？</p>
+
+<p>欢迎你在评论区写下你的思考，也欢迎把这篇文章分享给你的朋友或者同事，一起交流。</p>
+</div>
+<div class="nav">
+  <a href="article-31.html">← 上一篇</a>
+  <a href="index.html">🏠 目录</a>
+  <a href="article-33.html">下一篇 →</a>
+</div>
+</div></body></html>

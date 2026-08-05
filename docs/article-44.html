@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>结束语丨期待未来的你，成为优秀的软件架构师 · 101-后端技术面试38讲</title>
+<style>
+:root{
+  --blue:#3A9BC2; --blue-bg:#E8F6FB; --green:#4CAF7D; --green-bg:#EBF8F0;
+  --orange:#F08A4B; --orange-bg:#FFF3EA; --ink:#2D3748; --ink-soft:#5A6B7F; --line:#E6ECF2;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#F4F8FB; color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.7; padding:24px 16px 64px;
+}
+a{ color:var(--blue); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+.page{ max-width:880px; margin:0 auto; }
+/* header */
+.header{
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  padding:20px 28px; border-radius:16px;
+  background:linear-gradient(100deg,var(--blue-bg),var(--green-bg) 60%,var(--orange-bg));
+  border:2px solid var(--line); margin-bottom:24px;
+}
+.brand{ display:flex; align-items:center; gap:14px; }
+.brand .logo{ font-size:36px; }
+.brand h1{ font-size:24px; font-weight:700; letter-spacing:1px; }
+.brand .sub{ font-size:13px; color:var(--ink-soft); margin-top:2px; }
+.stats{ display:flex; gap:10px; flex-wrap:wrap; }
+.stats span{ background:#fff; border:1.5px solid var(--line); border-radius:999px; padding:4px 14px; font-size:13px; font-weight:600; }
+/* article */
+.article{
+  background:#fff; border:2px solid var(--line); border-radius:16px;
+  padding:32px 40px; margin-bottom:20px;
+}
+.article h1{ font-size:26px; margin-bottom:20px; padding-bottom:14px; border-bottom:2px solid var(--line); }
+.article h2{ font-size:20px; margin:28px 0 12px; padding-left:12px; border-left:4px solid var(--green); }
+.article h3{ font-size:17px; margin:22px 0 10px; color:var(--blue); }
+.article p{ font-size:16px; margin-bottom:14px; }
+.article ul, .article ol{ margin:14px 0 14px 24px; }
+.article li{ font-size:16px; margin-bottom:6px; }
+.article code{ background:var(--blue-bg); border-radius:4px; padding:2px 6px; font-size:15px; }
+.article pre{ background:#1e293b; color:#e2e8f0; border-radius:8px; padding:16px 20px; overflow-x:auto; margin:14px 0; font-size:14px; line-height:1.6; }
+.article pre code{ background:none; color:inherit; padding:0; }
+.article blockquote{ border-left:4px solid var(--orange); background:var(--orange-bg); padding:12px 18px; margin:14px 0; border-radius:0 8px 8px 0; }
+.article blockquote p{ margin-bottom:0; }
+.article strong{ color:var(--ink); }
+.article hr{ border:none; border-top:2px dashed var(--line); margin:28px 0; }
+/* nav */
+.nav{ display:flex; justify-content:space-between; gap:12px; margin-top:24px; flex-wrap:wrap; }
+.nav a{ background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:8px 16px; font-size:14px; font-weight:600; }
+/* index cards */
+.section h2{ font-size:20px; font-weight:700; margin:28px 0 14px; display:flex; align-items:center; gap:8px; }
+.cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+.card{ background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:14px 16px; transition:box-shadow .15s,transform .15s; }
+.card:hover{ box-shadow:0 4px 16x rgba(58,155,194,.15); transform:translateY(-2px); }
+.card .no{ display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:12px; font-weight:700; padding:1px 8px; margin-bottom:6px; }
+.card .t{ font-size:14px; font-weight:600; line-height:1.4; color:var(--ink); }
+footer{ text-align:center; color:var(--ink-soft); font-size:12px; margin-top:36px; }
+@media(max-width:640px){
+  .article{ padding:20px 18px; }
+  .article h1{ font-size:22px; }
+}
+</style></head><body><div class="page">
+<div class="header">
+  <div class="brand"><div class="logo">📝</div>
+    <div><h1>101-后端技术面试38讲</h1><div class="sub">后端技术面试核心知识</div></div>
+  </div>
+  <div class="stats"><span>共 44 篇</span></div>
+</div>
+<div class="article">
+<h1>结束语丨期待未来的你，成为优秀的软件架构师</h1>
+
+<p>软件编程似乎是一件没有门槛的工作，任何接受过义务教育的人经过一些基本的编程培训就能够写一些可以执行的代码。但是，想要设计一个架构良好、易于维护、富有弹性的系统，却是一件非常困难的事。就我所见，很多项目团队压根没有“系统架构设计”这样一个软件开发阶段，也没有一个对整个系统技术架构掌控的人，项目管理者往往只是关注内外部的各种沟通，和人员、进度的管理，任由系统架构在日趋一日的开发过程中逐渐腐烂。</p>
+
+<p>我怀疑很多软件工程师从来没有体会过良好架构设计带来的好处：系统模块、层次边界清晰，团队每个人的工作都很少耦合；需求变更不需要在一大堆代码中改来改去，只要扩展几个类就轻松实现；用户量快速增加时，只需要变更部署方案就可以应对，甚至不需要改动代码。而得到最大好处的则是老板，他不必因为急剧膨胀的技术人员招聘预算而愁眉不展，也不必在公司年会上宣布 996 加班而被整个业界的唾沫星淹死。</p>
+
+<p>一个优秀的软件架构师应该能够设计一个良好架构的系统，并在它漫长的生命周期中保持架构持续演进、清晰合理。一个优秀的软件架构师应该能够写漂亮的技术 PPT，也能写漂亮的代码，让自己开发的核心代码支撑起系统的核心架构，又让自己的架构方案得到大多数人的拥护。一个优秀的软件架构师应该有宏观的技术视角，能够用更广阔的愿景去诠释当前项目的技术、架构和未来的演化趋势。一个优秀的软件架构师应该拥有某种技术影响力和领导力，无需职位上的权力就可以让其他工程师听信于他。一个优秀的软件架构师还应该掌握一些特别的管理、谈判技能，让自己的技术构想被其他工程师、项目经理、老板和用户接纳。</p>
+
+<p>如何才能拥有这些能力，成为一个技术团队中值得信赖的优秀软件架构师？这就是我的专栏想要为你呈现的答案。但是受专栏篇幅，以及个人的能力、精力所限，我只能尽力将相关的内容进行有组织、自洽地呈现，为你展现出这些内容的核心思想以及其内在的关联性。而要想真正将这些内容融会贯通，内化为自己的知识和技能，还需要你在工作中更多地思考和实践。</p>
+
+<p>电影《百万美元宝贝》中说：“拳击是一种不自然的运动。因为拳击中的每样东西都和本能是相反的。你想向左移动，不是向左迈步，而是右脚用力。向右移动的时候左脚用力。想打出一记重拳，你需要后退一步。面对打击，你要迎着疼痛而上，而不是像有理智的人那样躲避。”</p>
+
+<p>我们在职业技能进阶的道路上也是如此，你如果依着本能，跟着潮流，除非你极有天分，否则很难超越自己和环境。架构师的成长之路是一条攀登之路，你需要有意识地训练自己，不断挑战自己。架构师的成长之路是一条修行之路，你要和自己的本能做对，不断审视自己，让自己从舒适区跳出来，针对自己的不足和缺陷为自己设计有困难的任务和目标。</p>
+
+<p>这条路注定艰辛，但是走在这样的人生之路上，你会充分体验到超越自我的愉悦，理解到生而为人的自由意志，也许这也是人生的某种意义吧。</p>
+
+<p>对我而言，这是我在极客时间开设的第二个专栏，第一个专栏是《从 0 开始学大数据》。在这两个专栏的筹备、更新过程中，留言、互动让我受益良多，感谢一路以来的支持与陪伴。</p>
+</div>
+<div class="nav">
+  <a href="article-43.html">← 上一篇</a>
+  <a href="index.html">🏠 目录</a>
+  <span></span>
+</div>
+</div></body></html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>101-后端技术面试38讲 · 目录</title>
+<style>
+:root{
+  --blue:#3A9BC2; --blue-bg:#E8F6FB; --green:#4CAF7D; --green-bg:#EBF8F0;
+  --orange:#F08A4B; --orange-bg:#FFF3EA; --ink:#2D3748; --ink-soft:#5A6B7F; --line:#E6ECF2;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#F4F8FB; color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.7; padding:24px 16px 64px;
+}
+a{ color:var(--blue); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+.page{ max-width:880px; margin:0 auto; }
+/* header */
+.header{
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  padding:20px 28px; border-radius:16px;
+  background:linear-gradient(100deg,var(--blue-bg),var(--green-bg) 60%,var(--orange-bg));
+  border:2px solid var(--line); margin-bottom:24px;
+}
+.brand{ display:flex; align-items:center; gap:14px; }
+.brand .logo{ font-size:36px; }
+.brand h1{ font-size:24px; font-weight:700; letter-spacing:1px; }
+.brand .sub{ font-size:13px; color:var(--ink-soft); margin-top:2px; }
+.stats{ display:flex; gap:10px; flex-wrap:wrap; }
+.stats span{ background:#fff; border:1.5px solid var(--line); border-radius:999px; padding:4px 14px; font-size:13px; font-weight:600; }
+/* article */
+.article{
+  background:#fff; border:2px solid var(--line); border-radius:16px;
+  padding:32px 40px; margin-bottom:20px;
+}
+.article h1{ font-size:26px; margin-bottom:20px; padding-bottom:14px; border-bottom:2px solid var(--line); }
+.article h2{ font-size:20px; margin:28px 0 12px; padding-left:12px; border-left:4px solid var(--green); }
+.article h3{ font-size:17px; margin:22px 0 10px; color:var(--blue); }
+.article p{ font-size:16px; margin-bottom:14px; }
+.article ul, .article ol{ margin:14px 0 14px 24px; }
+.article li{ font-size:16px; margin-bottom:6px; }
+.article code{ background:var(--blue-bg); border-radius:4px; padding:2px 6px; font-size:15px; }
+.article pre{ background:#1e293b; color:#e2e8f0; border-radius:8px; padding:16px 20px; overflow-x:auto; margin:14px 0; font-size:14px; line-height:1.6; }
+.article pre code{ background:none; color:inherit; padding:0; }
+.article blockquote{ border-left:4px solid var(--orange); background:var(--orange-bg); padding:12px 18px; margin:14px 0; border-radius:0 8px 8px 0; }
+.article blockquote p{ margin-bottom:0; }
+.article strong{ color:var(--ink); }
+.article hr{ border:none; border-top:2px dashed var(--line); margin:28px 0; }
+/* nav */
+.nav{ display:flex; justify-content:space-between; gap:12px; margin-top:24px; flex-wrap:wrap; }
+.nav a{ background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:8px 16px; font-size:14px; font-weight:600; }
+/* index cards */
+.section h2{ font-size:20px; font-weight:700; margin:28px 0 14px; display:flex; align-items:center; gap:8px; }
+.cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+.card{ background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:14px 16px; transition:box-shadow .15s,transform .15s; }
+.card:hover{ box-shadow:0 4px 16x rgba(58,155,194,.15); transform:translateY(-2px); }
+.card .no{ display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:12px; font-weight:700; padding:1px 8px; margin-bottom:6px; }
+.card .t{ font-size:14px; font-weight:600; line-height:1.4; color:var(--ink); }
+footer{ text-align:center; color:var(--ink-soft); font-size:12px; margin-top:36px; }
+@media(max-width:640px){
+  .article{ padding:20px 18px; }
+  .article h1{ font-size:22px; }
+}
+</style></head><body><div class="page">
+<div class="header">
+  <div class="brand"><div class="logo">📝</div>
+    <div><h1>101-后端技术面试38讲</h1><div class="sub">后端技术面试核心知识</div></div>
+  </div>
+  <div class="stats"><span>44 篇</span><span>在线阅读</span></div>
+</div>
+<div class="section"><h2>📚 全部文章</h2><div class="cards"><a class="card" href="article-01.html"><span class="no">01</span><div class="t">开篇词 | 掌握软件开发技术的第一性原理</div></a><a class="card" href="article-02.html"><span class="no">02</span><div class="t">程序运行原理：程序是如何运行又是如何崩溃的？</div></a><a class="card" href="article-03.html"><span class="no">03</span><div class="t">数据结构原理：Hash表的时间复杂度为什么是O(1)？</div></a><a class="card" href="article-04.html"><span class="no">04</span><div class="t">Java虚拟机原理：JVM为什么被称为机器（machine）？</div></a><a class="card" href="article-05.html"><span class="no">05</span><div class="t">网络编程原理：一个字符的互联网之旅</div></a><a class="card" href="article-06.html"><span class="no">06</span><div class="t">文件系统原理：如何用1分钟遍历一个100TB的文件？</div></a><a class="card" href="article-07.html"><span class="no">07</span><div class="t">数据库原理：为什么PrepareStatement性能更好更安全？</div></a><a class="card" href="article-08.html"><span class="no">08</span><div class="t">编程语言原理：面向对象编程是编程的终极形态吗？</div></a><a class="card" href="article-09.html"><span class="no">09</span><div class="t">答疑丨Java Web程序的运行时环境到底是怎样的？</div></a><a class="card" href="article-10.html"><span class="no">10</span><div class="t">软件设计的方法论：软件为什么要建模？</div></a><a class="card" href="article-11.html"><span class="no">11</span><div class="t">软件设计实践：如何使用UML完成一个设计文档？</div></a><a class="card" href="article-12.html"><span class="no">12</span><div class="t">软件设计的目的：糟糕的程序员比优秀的程序员差在哪里？</div></a><a class="card" href="article-13.html"><span class="no">13</span><div class="t">软件设计的开闭原则：如何不修改代码却能实现需求变更？</div></a><a class="card" href="article-14.html"><span class="no">14</span><div class="t">软件设计的依赖倒置原则：如何不依赖代码却可以复用它的功能？</div></a><a class="card" href="article-15.html"><span class="no">15</span><div class="t">软件设计的里氏替换原则：正方形可以继承长方形吗？</div></a><a class="card" href="article-16.html"><span class="no">16</span><div class="t">软件设计的单一职责原则：为什么说一个类文件打开最好不要超过一屏？</div></a><a class="card" href="article-17.html"><span class="no">17</span><div class="t">软件设计的接口隔离原则：如何对类的调用者隐藏类的公有方法？</div></a><a class="card" href="article-18.html"><span class="no">18</span><div class="t">设计模式基础：不会灵活应用设计模式，你就没有掌握面向对象编程</div></a><a class="card" href="article-19.html"><span class="no">19</span><div class="t">设计模式应用：编程框架中的设计模式</div></a><a class="card" href="article-20.html"><span class="no">20</span><div class="t">反应式编程框架设计：如何使程序调用不阻塞等待，立即响应？</div></a><a class="card" href="article-21.html"><span class="no">21</span><div class="t">组件设计原则：组件的边界在哪里？</div></a><a class="card" href="article-22.html"><span class="no">22</span><div class="t">领域驱动设计：35岁的程序员应该写什么样的代码？</div></a><a class="card" href="article-23.html"><span class="no">23</span><div class="t">分布式架构：如何应对高并发的用户请求</div></a><a class="card" href="article-24.html"><span class="no">24</span><div class="t">缓存架构：如何减少不必要的计算？</div></a><a class="card" href="article-25.html"><span class="no">25</span><div class="t">异步架构：如何避免互相依赖的系统间耦合？</div></a><a class="card" href="article-26.html"><span class="no">26</span><div class="t">负载均衡架构：如何用10行代码实现一个负载均衡服务？</div></a><a class="card" href="article-27.html"><span class="no">27</span><div class="t">数据存储架构：如何改善系统的数据存储能力？</div></a><a class="card" href="article-28.html"><span class="no">28</span><div class="t">搜索引擎架构：如何瞬间完成海量数据检索？</div></a><a class="card" href="article-29.html"><span class="no">29</span><div class="t">微服务架构：微服务究竟是灵丹还是毒药？</div></a><a class="card" href="article-30.html"><span class="no">30</span><div class="t">高性能架构：除了代码，你还可以在哪些地方优化性能？</div></a><a class="card" href="article-31.html"><span class="no">31</span><div class="t">高可用架构：我们为什么感觉不到淘宝应用升级时的停机？</div></a><a class="card" href="article-32.html"><span class="no">32</span><div class="t">安全性架构：为什么说用户密码泄漏是程序员的锅？</div></a><a class="card" href="article-33.html"><span class="no">33</span><div class="t">大数据架构：大数据技术架构的思想和原理是什么？</div></a><a class="card" href="article-34.html"><span class="no">34</span><div class="t">AI与物联网架构：从智能引擎到物联网平台</div></a><a class="card" href="article-35.html"><span class="no">35</span><div class="t">区块链技术架构：区块链到底能做什么？</div></a><a class="card" href="article-36.html"><span class="no">36</span><div class="t">答疑丨互联网需要解决的技术问题是什么？</div></a><a class="card" href="article-37.html"><span class="no">37</span><div class="t">技术修炼之道：同样工作十几年，为什么有的人成为大厂架构师，有的人失业？</div></a><a class="card" href="article-38.html"><span class="no">38</span><div class="t">技术进阶之道：你和这个星球最顶级的程序员差几个等级？</div></a><a class="card" href="article-39.html"><span class="no">39</span><div class="t">技术落地之道：你真的知道自己要解决的问题是什么吗？</div></a><a class="card" href="article-40.html"><span class="no">40</span><div class="t">技术沟通之道：如何解决问题？</div></a><a class="card" href="article-41.html"><span class="no">41</span><div class="t">技术管理之道：你真的要转管理吗？</div></a><a class="card" href="article-42.html"><span class="no">42</span><div class="t">答疑4丨工作中的交往和沟通，都有哪些小技巧呢？</div></a><a class="card" href="article-43.html"><span class="no">43</span><div class="t">加餐 | 软件设计文档示例模板</div></a><a class="card" href="article-44.html"><span class="no">44</span><div class="t">结束语丨期待未来的你，成为优秀的软件架构师</div></a></div></div>
+<footer>本仓库为个人学习整理 · 版权归原作者所有 · CC BY-NC 4.0</footer>
+</div></body></html>

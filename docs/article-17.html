@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>软件设计的接口隔离原则：如何对类的调用者隐藏类的公有方法？ · 101-后端技术面试38讲</title>
+<style>
+:root{
+  --blue:#3A9BC2; --blue-bg:#E8F6FB; --green:#4CAF7D; --green-bg:#EBF8F0;
+  --orange:#F08A4B; --orange-bg:#FFF3EA; --ink:#2D3748; --ink-soft:#5A6B7F; --line:#E6ECF2;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#F4F8FB; color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.7; padding:24px 16px 64px;
+}
+a{ color:var(--blue); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+.page{ max-width:880px; margin:0 auto; }
+/* header */
+.header{
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  padding:20px 28px; border-radius:16px;
+  background:linear-gradient(100deg,var(--blue-bg),var(--green-bg) 60%,var(--orange-bg));
+  border:2px solid var(--line); margin-bottom:24px;
+}
+.brand{ display:flex; align-items:center; gap:14px; }
+.brand .logo{ font-size:36px; }
+.brand h1{ font-size:24px; font-weight:700; letter-spacing:1px; }
+.brand .sub{ font-size:13px; color:var(--ink-soft); margin-top:2px; }
+.stats{ display:flex; gap:10px; flex-wrap:wrap; }
+.stats span{ background:#fff; border:1.5px solid var(--line); border-radius:999px; padding:4px 14px; font-size:13px; font-weight:600; }
+/* article */
+.article{
+  background:#fff; border:2px solid var(--line); border-radius:16px;
+  padding:32px 40px; margin-bottom:20px;
+}
+.article h1{ font-size:26px; margin-bottom:20px; padding-bottom:14px; border-bottom:2px solid var(--line); }
+.article h2{ font-size:20px; margin:28px 0 12px; padding-left:12px; border-left:4px solid var(--green); }
+.article h3{ font-size:17px; margin:22px 0 10px; color:var(--blue); }
+.article p{ font-size:16px; margin-bottom:14px; }
+.article ul, .article ol{ margin:14px 0 14px 24px; }
+.article li{ font-size:16px; margin-bottom:6px; }
+.article code{ background:var(--blue-bg); border-radius:4px; padding:2px 6px; font-size:15px; }
+.article pre{ background:#1e293b; color:#e2e8f0; border-radius:8px; padding:16px 20px; overflow-x:auto; margin:14px 0; font-size:14px; line-height:1.6; }
+.article pre code{ background:none; color:inherit; padding:0; }
+.article blockquote{ border-left:4px solid var(--orange); background:var(--orange-bg); padding:12px 18px; margin:14px 0; border-radius:0 8px 8px 0; }
+.article blockquote p{ margin-bottom:0; }
+.article strong{ color:var(--ink); }
+.article hr{ border:none; border-top:2px dashed var(--line); margin:28px 0; }
+/* nav */
+.nav{ display:flex; justify-content:space-between; gap:12px; margin-top:24px; flex-wrap:wrap; }
+.nav a{ background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:8px 16px; font-size:14px; font-weight:600; }
+/* index cards */
+.section h2{ font-size:20px; font-weight:700; margin:28px 0 14px; display:flex; align-items:center; gap:8px; }
+.cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+.card{ background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:14px 16px; transition:box-shadow .15s,transform .15s; }
+.card:hover{ box-shadow:0 4px 16x rgba(58,155,194,.15); transform:translateY(-2px); }
+.card .no{ display:inline-block; background:var(--blue); color:#fff; border-radius:6px; font-size:12px; font-weight:700; padding:1px 8px; margin-bottom:6px; }
+.card .t{ font-size:14px; font-weight:600; line-height:1.4; color:var(--ink); }
+footer{ text-align:center; color:var(--ink-soft); font-size:12px; margin-top:36px; }
+@media(max-width:640px){
+  .article{ padding:20px 18px; }
+  .article h1{ font-size:22px; }
+}
+</style></head><body><div class="page">
+<div class="header">
+  <div class="brand"><div class="logo">📝</div>
+    <div><h1>101-后端技术面试38讲</h1><div class="sub">后端技术面试核心知识</div></div>
+  </div>
+  <div class="stats"><span>共 44 篇</span></div>
+</div>
+<div class="article">
+<h1>15丨软件设计的接口隔离原则：如何对类的调用者隐藏类的公有方法？</h1>
+
+<p>我在阿里巴巴工作期间，曾经负责开发一个统一缓存服务。这个服务要求能够根据远程配置中心的配置信息，在运行期动态更改缓存的配置，可能是将本地缓存更改为远程缓存，也可能是更改远程缓存服务器集群的 IP 地址列表，进而改变应用程序使用的缓存服务。</p>
+
+<p>这就要求缓存服务的客户端 SDK 必须支持运行期配置更新，而配置更新又会直接影响缓存数据的操作，于是就设计出这样一个缓存服务 Client 类。</p>
+
+<p>这个缓存服务 Client 类的方法主要包含两个部分：一部分是缓存服务方法，get()、put()、delete() 这些，这些方法是面向调用者的；另一部分是配置更新方法 reBuild()，这个方法主要是给远程配置中心调用的。</p>
+
+<p>但是问题是，Cache 类的调用者如果看到 reBuild() 方法，并错误地调用了该方法，就可能导致 Cache 连接被错误重置，导致无法正常使用 Cache 服务。所以必须要将 reBuild() 方法向缓存服务的调用者隐藏，而只对远程配置中心的本地代理开放这个方法。</p>
+
+<p>但是 reBuild() 方法是一个 public 方法，<strong>如何对类的调用者隐藏类的公有方法</strong>？</p>
+
+<h2>接口隔离原则</h2>
+
+<p>我们可以使用接口隔离原则解决这个问题。接口隔离原则说：<strong>不应该强迫用户依赖他们不需要的方法</strong>。</p>
+
+<p>那么如果强迫用户依赖他们不需要的方法，会导致什么后果呢？</p>
+
+<p>一来，用户可以看到这些他们不需要，也不理解的方法，这样无疑会增加他们使用的难度，如果错误地调用了这些方法，就会产生 bug。二来，当这些方法如果因为某种原因需要更改的时候，虽然不需要但是依赖这些方法的用户程序也必须做出更改，这是一种不必要的耦合。</p>
+
+<p>但是如果一个类的几个方法之间本来就是互相关联的，就像我开头举的那个缓存 Client SDK 的例子，reBuild() 方法必须要在 Cache 类里，这种情况下， 如何做到不强迫用户依赖他们不需要的方法呢？</p>
+
+<p>我们先看一个简单的例子，Modem 类定义了 4 个主要方法，拨号 dail()，挂断 hangup()，发送 send() 和接受 recv()。这四个方法互相存在关联，需要定义在一个类里。</p>
+
+<p>class Modem {</p>
+<p> void dial(String pno);</p>
+<p> void hangup();</p>
+<p> void send(char c);</p>
+<p> void recv();</p>
+<p>}</p>
+<p>但是对调用者而言，某些方法可能完全不需要，也不应该看到。比如拨号 dail() 和挂断 hangup()，这两个方式是属于专门的网络连接程序的，通过网络连接程序进行拨号上网或者挂断网络。而一般的使用网络的程序，比如网络游戏或者上网浏览器，只需要调用 send() 和 recv() 发送和接收数据就可以了。</p>
+
+<p>强迫只需要上网的程序依赖他们不需要的拨号与挂断方法，只会导致不必要的耦合，带来潜在的系统异常。比如在上网浏览器中不小心调用 hangup() 方法，就会导致整个机器断网，其他程序都不能连接网络。这显然不是系统想要的。</p>
+
+<p>这种问题的解决方法就是通过接口进行方法隔离，Modem 类实现两个接口，DataChannel 接口和 Connection 接口。</p>
+
+<p>DataChannel 接口对外暴露 send() 和 recv() 方法，这个接口只负责网络数据的发送和接收，网络游戏或者网络浏览器只依赖这个接口进行网络数据传输。这些应用程序不需要依赖它们不需要的 dail() 和 hangup() 方法，对应用开发者更加友好，也不会导致因错误的调用而引发的程序 bug。</p>
+
+<p>而网络管理程序则可以依赖 Connection 接口，提供显式的 UI 让用户拨号上网或者挂断网络，进行网络连接管理。</p>
+
+<p>通过使用<strong>接口隔离原则，我们可以将一个实现类的不同方法包装在不同的接口中对外暴露</strong>。应用程序只需要依赖它们需要的方法，而不会看到不需要的方法。</p>
+
+<h2>一个使用接口隔离原则优化的例子</h2>
+
+<p>我们再看一个使用接口隔离原则优化设计的例子。假设我们有个门 Door 对象，这个 Door 对象可以锁上，可以解锁，还可以判断门是否打开。</p>
+
+<p>class Door {</p>
+<p> void lock();</p>
+<p> void unlock();</p>
+<p> boolean isDoorOpen();</p>
+<p>}现在我们需要一个 TimedDoor，一个有定时功能的门，如果门开着的时间超过预定时间，就会自动锁门。</p>
+
+<p>我们已经有一个类 Timer，和一个接口 TimerClient：</p>
+
+<p>class Timer {</p>
+<p> void register(int timeout, TimerClient client);</p>
+<p>}</p>
+
+<p>interface TimerClient {</p>
+<p> void timeout();</p>
+<p>}TimerClient 可以向 Timer 注册，调用 register() 方法，设置超时时间。当超时时间到，就会调用 TimerClient 的 timeout() 方法。</p>
+
+<p>那么，我们如何利用现有的 Timer 和 TimerClient 将 Door 改造成一个具有超时自动锁门的 TimedDoor？</p>
+
+<p>比较容易，且直观的办法就是，修改 Door 类，Door 实现 TimerClient 接口，这样 Door 就有了 timeout() 方法，直接将 Door 注册给 Timer，当超时的时候，Timer 调用 Door 的 timeout() 方法，在 Door 的 timeout() 方法里调用 lock() 方法，就可以实现超时自动锁门的操作。</p>
+
+<p>class Door implements TimerClient {</p>
+<p> void lock();</p>
+<p> void unlock();</p>
+<p> boolean isDoorOpen();</p>
+<p> void timeout(){</p>
+<p> lock();</p>
+<p> }</p>
+<p>}这个方法简单直接，也能实现需求，但是问题在于使 Door 多了一个 timeout() 方法。如果这个 Door 类想要复用到其他地方，那么所有使用 Door 的程序都不得不依赖一个它们可能根本用不着的方法。同时，Door 的职责也变得复杂，违反了单一职责原则，维护会变得更加困难。这样的设计显然是有问题的。</p>
+
+<p>要想解决这些问题，就应该遵循接口隔离原则。事实上，这里有两个互相独立的接口，一个接口是 TimerClient，用来供 Timer 进行超时控制；一个接口是 Door，用来控制门的操作。虽然超时锁门的操作是一个完整的动作，但是我们依然可以使用接口使其隔离。</p>
+
+<p>一种方法是通过委托进行接口隔离，具体方式就是增加一个适配器 DoorTimerAdapter，这个适配器继承 TimerClient 接口实现 timeout() 方法，并将自己注册给 Timer。适配器在自己的 timeout() 方法中，调用 Door 的方法实现超时锁门的操作。</p>
+
+<p>这种场合使用的适配器可能会比较重，业务逻辑比较多，如果超时的时候需要执行较多的逻辑操作，那么适配器的 timeout() 方法就会包含很多业务逻辑，超出了适配器的职责范围。而如果这些逻辑操作还需要使用 Door 的内部状态，可能还需要迫使 Door 做出一些修改。</p>
+
+<p>接口隔离更典型的做法是使用多重继承，跟前面 Modem 的例子一样，TimedDoor 同时实现 TimerClient 接口和继承 Door 类，在 TimedDoor 中实现 timeout() 方法，并注册到 Timer 定时器中。</p>
+
+<p>这样，使用 Door 的程序就不需要被迫依赖 timeout() 方法，Timer 也不会看到 Door 的方法，程序更加整洁，易于复用。</p>
+
+<h2>接口隔离原则在迭代器设计模式中的应用</h2>
+
+<p>Java 的数据结构容器类可以通过 for 循环直接进行遍历，比如：</p>
+
+<p>List<String> ls = new ArrayList<String>();</p>
+<p>ls.add("a");</p>
+<p>ls.add("b");</p>
+<p>for(String s: ls) {</p>
+<p> System.out.println(s);</p>
+<p>}事实上，这种 for 语法结构并不是标准的 Java for 语法，标准的 for 语法在实现上述遍历时应该是这样的：</p>
+
+<p>for(Iterator<String> itr=ls.iterator();itr.hasNext();) {</p>
+<p> System.out.println(itr.next());</p>
+<p>}之所以可以写成上面那种简单的形式，就是因为 Java 提供的语法糖。Java5 以后版本对所有实现了 Iterable 接口的类都可以使用这种简化的 for 循环进行遍历。而我们上面例子的 ArrayList 也实现了这个接口。</p>
+
+<p>Iterable 接口定义如下，主要就是构造 Iterator 迭代器。</p>
+
+<p>public interface Iterable<T> {</p>
+<p> Iterator<T> iterator();</p>
+<p>}在 Java5 以前，每种容器的遍历方法都不相同，在 Java5 以后，可以统一使用这种简化的遍历语法实现对容器的遍历。而实现这一特性，主要就在于 Java5 通过 Iterable 接口，将容器的遍历访问从容器的其他操作中隔离出来，使 Java 可以针对这个接口进行优化，提供更加便利、简洁、统一的语法。</p>
+
+<h2>小结</h2>
+
+<p>我们再回到开头那个例子，如何让缓存类的使用者看不到缓存重构的方法，以避免不必要的依赖和方法的误用。答案就是使用接口隔离原则，通过多重继承的方式进行接口隔离。</p>
+
+<p>Cache 实现类 BazaCache（Baza 是当时开发的统一缓存服务的产品名）同时实现 Cache 接口和 CacheManageable 接口，其中 Cache 接口提供标准的 Cache 服务方法，应用程序只需要依赖该接口。而 CacheManageable 接口则对外暴露 reBuild() 方法，使远程配置服务可以通过自己的本地代理调用这个方法，在运行期远程调整缓存服务的配置，使系统无需重新部署就可以热更新。</p>
+
+<p>最后的缓存服务 SDK 核心类设计如下：</p>
+
+<p>当一个类比较大的时候，如果该类的不同调用者被迫依赖类的所有方法，就可能产生不必要的耦合。对这个类的改动也可能会影响到它的不同调用者，引起误用，导致对象被破坏，引发 bug。</p>
+
+<p>使用接口隔离原则，就是定义多个接口，不同调用者依赖不同的接口，只看到自己需要的方法。而实现类则实现这些接口，通过多个接口将类内部不同的方法隔离开来。</p>
+
+<h2>思考题</h2>
+
+<p>在你的开发实践中，你看到过哪些地方使用了接口隔离原则？你自己开发的代码，哪些地方可以用接口隔离原则优化？</p>
+
+<p>欢迎你在评论区写下你的思考，也欢迎把这篇文章分享给你的朋友或者同事，一起交流一下。</p>
+</div>
+<div class="nav">
+  <a href="article-16.html">← 上一篇</a>
+  <a href="index.html">🏠 目录</a>
+  <a href="article-18.html">下一篇 →</a>
+</div>
+</div></body></html>

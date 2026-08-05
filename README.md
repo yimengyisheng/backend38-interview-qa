@@ -5,6 +5,7 @@
 - 📄 44 篇 Markdown（标题即问题，正文即回答）
 - 📚 来源：极客时间专栏 / 电子书
 - 🔓 自由学习，禁止商用
+- 🌐 **在线阅读：https://yimengyisheng.github.io/backend38-interview-qa/**
 
 ## 仓库结构
 
