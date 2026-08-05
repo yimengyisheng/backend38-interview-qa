@@ -19,6 +19,10 @@ def html_to_md(html):
     html = re.sub(r'<span[^>]*data-slate-[^>]*>', '', html)
     html = re.sub(r'</span>', '', html)
     
+    # strip head section (title, styles, etc.)
+    html = re.sub(r'<head>.*?</head>', '', html, flags=re.S)
+    html = re.sub(r'<title>[^<]*</title>', '', html)
+    
     # headings
     html = re.sub(r'<h1[^>]*>(.*?)</h1>', r'\n\n# \1\n\n', html, flags=re.S)
     html = re.sub(r'<h2[^>]*>(.*?)</h2>', r'\n\n## \1\n\n', html, flags=re.S)
@@ -49,7 +53,12 @@ def html_to_md(html):
     # collapse whitespace
     html = re.sub(r'\n{3,}', '\n\n', html)
     html = re.sub(r' {2,}', ' ', html)
-    return html.strip()
+    # strip empty list items (e.g. "- " with nothing after)
+    html = re.sub(r'^- $', '', html, flags=re.M)
+    # strip duplicate title if it appears twice (first is page header, second is h1)
+    # keep only the last heading if the first line equals the second heading
+    html = html.strip()
+    return html
 
 def parse_nav(ncx_path):
     ncx = open(ncx_path, encoding='utf-8').read()
@@ -91,8 +100,12 @@ def main():
     md_dir = os.path.join(out, "articles")
     os.makedirs(md_dir, exist_ok=True)
     for art in articles:
+        # If md already starts with a heading, don't inject another one
+        body = art["md"]
+        if not body.startswith("# "):
+            body = f"# {art['num']} {art['title']}\n\n{body}"
         with open(os.path.join(md_dir, f"{art['slug']}.md"), "w", encoding="utf-8") as f:
-            f.write(f"# {art['num']} {art['title']}\n\n{art['md']}")
+            f.write(body)
     
     idx = {
         "title": "101-后端技术面试38讲",

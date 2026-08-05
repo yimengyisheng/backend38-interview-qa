@@ -1,7 +1,3 @@
-# 04 Java虚拟机原理：JVM为什么被称为机器（machine）？
-
-03丨Java虚拟机原理：JVM为什么被称为机器（machine）？
-
 # 03丨Java虚拟机原理：JVM为什么被称为机器（machine）？
 
 人们常说，Java 是一种跨平台的语言，这意味着 Java 开发出来的程序经过编译后，可以在 Linux 上运行，也可以在 Windows 上运行；可以在 PC、服务器上运行，也可以在手机上运行；可以在 X86 的 CPU 上运行，也可以在 ARM 的 CPU 上运行。
