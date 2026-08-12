@@ -148,11 +148,11 @@ def build():
         next_link = f'<a href="article-{next_num}.html">下一篇 →</a>' if next_num else '<span></span>'
         html_out = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{a['title']} · 101-后端技术面试38讲</title>
+<title>{a['title']} · 《后端技术面试38讲》康奈尔笔记</title>
 <style>{CSS}</style></head><body><div class="page">
 <div class="header">
   <div class="brand"><div class="logo">📝</div>
-    <div><h1>101-后端技术面试38讲</h1><div class="sub">后端技术面试核心知识</div></div>
+    <div><h1>《后端技术面试38讲》康奈尔笔记</h1><div class="sub">后端技术面试核心知识</div></div>
   </div>
   <div class="stats"><span>共 {len(idx['articles'])} 篇</span></div>
 </div>
@@ -172,11 +172,11 @@ def build():
     cards = "".join(f'<a class="card" href="article-{a["num"]}.html"><span class="no">{(int(a["num"])):02d}</span><div class="t">{a["title"]}</div></a>' for a in idx["articles"])
     index_html = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>101-后端技术面试38讲 · 目录</title>
+<title>《后端技术面试38讲》康奈尔笔记 · 目录</title>
 <style>{CSS}</style></head><body><div class="page">
 <div class="header">
   <div class="brand"><div class="logo">📝</div>
-    <div><h1>101-后端技术面试38讲</h1><div class="sub">后端技术面试核心知识</div></div>
+    <div><h1>《后端技术面试38讲》康奈尔笔记</h1><div class="sub">后端技术面试核心知识</div></div>
   </div>
   <div class="stats"><span>{len(idx['articles'])} 篇</span><span>在线阅读</span></div>
 </div>
